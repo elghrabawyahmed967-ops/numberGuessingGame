@@ -1,0 +1,41 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Random random = new Random();
+        int secretNumber = random.Next(1, 101); // من 1 إلى 100
+        int attempts = 5;
+        int guess;
+
+        Console.WriteLine("🎮 Guess the Number Game!");
+        Console.WriteLine("I chose a number between 1 and 100.");
+        Console.WriteLine($"You have {attempts} attempts.\n");
+
+        while (attempts > 0)
+        {
+            Console.Write("Enter your guess: ");
+            guess = int.Parse(Console.ReadLine());
+
+            if (guess == secretNumber)
+            {
+                Console.WriteLine("🎉 Correct! You guessed the number!");
+                return;
+            }
+            else if (guess > secretNumber)
+            {
+                Console.WriteLine("📉 Too high!");
+            }
+            else
+            {
+                Console.WriteLine("📈 Too low!");
+            }
+
+            attempts--;
+            Console.WriteLine($"Attempts left: {attempts}\n");
+        }
+
+        Console.WriteLine($"❌ Game Over! The correct number was {secretNumber}");
+    }
+}
