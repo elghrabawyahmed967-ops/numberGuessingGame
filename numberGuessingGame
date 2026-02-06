@@ -4,12 +4,15 @@ class Program
 {
     static void Main(string[] args)
     {
+        //=========== Random numbers generation =============================================
+
         Random random = new Random();
-        int secretNumber = random.Next(1, 101); // من 1 إلى 100
+        int secretNumber = random.Next(1, 101); 
+        //=========== from 1 to 100 =========================================================
         int attempts = 5;
         int guess;
 
-        Console.WriteLine("🎮 Guess the Number Game!");
+        Console.WriteLine("Guess the Number Game!");
         Console.WriteLine("I chose a number between 1 and 100.");
         Console.WriteLine($"You have {attempts} attempts.\n");
 
@@ -20,22 +23,25 @@ class Program
 
             if (guess == secretNumber)
             {
-                Console.WriteLine("🎉 Correct! You guessed the number!");
+                Console.WriteLine("Correct! You guessed the number!");
                 return;
             }
             else if (guess > secretNumber)
             {
-                Console.WriteLine("📉 Too high!");
+                Console.WriteLine("Too high!"); 
             }
             else
             {
-                Console.WriteLine("📈 Too low!");
+                Console.WriteLine("Too low!");
             }
-
+            
+            //====== attempts decrease by one each time =======================================
             attempts--;
             Console.WriteLine($"Attempts left: {attempts}\n");
         }
 
-        Console.WriteLine($"❌ Game Over! The correct number was {secretNumber}");
+        //==========End of Game ===============================================================
+
+        Console.WriteLine($"Game Over! The correct number was {secretNumber}");
     }
 }
